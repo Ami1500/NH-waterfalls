@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+ @license
+ Copyright 2025 Google LLC. All Rights Reserved.
+ SPDX-License-Identifier: Apache-2.0
+-->
+
+<html>
+  <head>
+    <h1>New Hampshire Waterfalls</h1>
+
+    <link rel="stylesheet" type="text/css" href="./style.css" />
+    <script type="module" src="./index.js"></script>
+    <!-- prettier-ignore -->
+    <script>(g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})
+        ({key: "AIzaSyAFPoOztDuwaQNGuk2GPYwZg0rBLmwt58o", v: "weekly",});</script>
+    <script>
+        async function waterfalls() {
+            //these 2 variables make the function wait, along with async, for the google maps library to import before running the function
+            const { Map } = await google.maps.importLibrary("maps");
+            const { Marker } = await google.maps.importLibrary("marker");
+            const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 10,
+                center: {lat: 44.1166, lng: -71.3855}
+            });
+            //my list of locations to append to each marker 
+            const locations = [
+                {lat:44.26788, lng:-71.254227, title: "Glen Ellis Falls", address: "Route 16, Pinkham Notch, Jackson, NH 03846",Description:"This is a great location for a watefall if you are doing the 48 4000 summits, as it is at the base of Wildcat, and Carter dome" ,image: "https://www.newenglandwaterfalls.com/standardpics/nh-glenellisfalls-pic2.jpg"},
+                {lat:43.994, lng:-71.3962, title: "Sabbaday Falls", address: "Waterville Valley, NH 03259",Description: "This is a great waterfall to visit as it is right at the base of many 4000 footers such as the Trypyramids, Mt Whiteface, and Mt Passaconway", image: "https://sugarhillinn.com/wp-content/uploads/2024/02/shutterstock_1629137548.jpg"},
+                {lat:44.016361, lng:-71.246643, title: "Lower Falls", address: "Kancamagus Highway Albany, NH 03818",Description: "This is a great fall to visit because it is directly north of Conway NH, and there are many beautiful hikes around", image: "https://substackcdn.com/image/fetch/$s_!Gs8p!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F81b4913a-624e-4c7f-90b6-6285adab0e39_1024x683.jpeg"},
+                {lat:44.26053, lng:-71.25692, title: "Crystal Cascades", address: "Tuckerman Ravine Trail, Jackson, NH 03846",Description:"This is a prime waterfall to visit, as it is directly on mount washington in Tuckermans Ravine, if you are doing the summit, or even the presidential traverse, you can come down and visit this waterfall", image:"https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_396,q_75,w_704/v1/crm/whitemountainsnh/Cryatal-cacsade-1_1EF02625-5056-A36A-0BEAF875EA02CEAF-1ef020d05056a36_1ef02db3-5056-a36a-0bddb49300001940.jpg"},
+                {lat:44.1, lng:-71.67, title: "Avalanche Falls", address: "Flume Gorge Visitor Center, 852 Daniel Webster Hwy, Lincoln, NH 03251",Description:"Located direcly in Lincoln NH this is a very good spot in the Whites because of the fact that the Pemi wilderness is direcly near, adn there are many 4000 footers to summit near this fall for a multi day experience", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkYYqdYwNk2jkdo1dT0k5FbZOsv5tCjAZyaQ&s"},
+                {lat: 44.1166, lng: -71.3855, title: "Nancy Cascades", address: "Route 302 in Hart's Location, New Hampshire",Description: "Another great waterfall to visit, and is directly under 2 4000 footers, Mount Carrigan and Hancock", image: "https://www.newenglandwaterfalls.com/standardpics/nh-nancycascades-pic1.jpg"},
+            ];
+            const markers = []; //my empty list to hold markers
+            //my loop to put the data from locations list into each marker and push markers out
+            locations.forEach(loc => {
+                const marker = new google.maps.Marker({position: {lat: loc.lat, lng: loc.lng}, map: map, title: loc.title,
+            icon: {url: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"}})
+                markers.push(marker);
+
+            //an info window for each point feature 
+            const infoWindow = new google.maps.InfoWindow({
+                content: `<div> 
+                    <h3>Title: ${loc.title}</h3>
+                    <p>Address: ${loc.address}</p> <!--appends the adress in the location data list to the pop up-->
+                    <p>${loc.Description}</p>
+                    <img src="${loc.image}" style="width:200px; height:auto;">
+                </div> ` });
+            //the pop up for when you click on the point feature
+            marker.addListener("click", () => {
+                infoWindow.open ({
+                    anchor: marker, map }) })
+
+            })
+        }
+        waterfalls();
+    </script>
+  </head>
+  <body>
+
+<div id = "map" style = "height: 500px; width: 100%; "></div>
+  </body>
+</html>
